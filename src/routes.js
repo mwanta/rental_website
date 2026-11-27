@@ -1,4 +1,4 @@
-// All Express routes live here: availability, health check, and the
+// All Express routes live here: availability, health check, and the 
 // contact form submission endpoint (including basic spam protection).
 
 const express = require('express');
