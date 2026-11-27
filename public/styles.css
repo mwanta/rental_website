@@ -164,7 +164,7 @@ a { color: inherit; }
 
 .home-hero-intro {
     position: absolute;
-    left: 40%;
+    left: 34%;
     right: 3%;
     bottom: 9%;
     padding: clamp(6px, 1.5vw, 22px);
