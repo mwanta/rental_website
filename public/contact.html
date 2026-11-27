@@ -5,28 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact | The Ocean Shire</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="site-header">
     <a href="index.html" class="brand">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFC93C"/></svg>
+        <span class="brand-mark" aria-hidden="true"></span>
         The Ocean Shire
     </a>
     <nav>
         <ul class="site-nav">
             <li><a href="index.html">Home</a></li>
+            <li><a href="photos.html">Photos</a></li>
             <li><a href="calendar.html">Availability</a></li>
-            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
         </ul>
     </nav>
 </header>
 
 <section class="hero" style="padding-bottom: 12px;">
-    <span class="hero-eyebrow">Usually reply within a day</span>
-    <h1>Say Hello!</h1>
+    <h1>Reach Out and Reserve</h1>
+    <p class="hero-eyebrow">We respond quickly</p>
     <p class="lede">Questions about dates, pets, parking, or anything else; send a note and we'll get right back to you.</p>
 </section>
 
@@ -65,11 +67,11 @@
             <div class="card">
                 <span class="icon">📧</span>
                 <h3>Email</h3>
-                <p><a href="mailto:bmckrell@mac.com">bmckrell@mac.com</a></p>
+                <p><a href="mailto:OceanShire@icloud.com">OceanShire@icloud.com</a></p>
             </div>
             <div class="card">
                 <span class="icon">📞</span>
-                <h3>Phone</h3>
+                <h3>Phone/Text</h3>
                 <p><a href="tel:+18582454659">(858) 245-4659</a></p>
             </div>
             <div class="card">
@@ -107,13 +109,13 @@
 
         if (!name || !email || !message) {
             statusEl.textContent = 'Please fill in your name, email, and message.';
-            statusEl.style.color = '#FF6B5B';
+            statusEl.style.color = 'var(--color-error)';
             return;
         }
 
         submitBtn.disabled = true;
         statusEl.textContent = 'Sending...';
-        statusEl.style.color = '#4A6572';
+        statusEl.style.color = 'var(--color-ink-soft)';
 
         try {
             const res = await fetch('/api/contact', {
@@ -126,15 +128,15 @@
 
             if (res.ok && data.ok) {
                 statusEl.textContent = "Thanks! Your message has been sent — we'll get back to you soon.";
-                statusEl.style.color = '#0F8B8D';
+                statusEl.style.color = 'var(--color-primary)';
                 e.target.reset();
             } else {
                 statusEl.textContent = data.error || 'Something went wrong. Please try again.';
-                statusEl.style.color = '#FF6B5B';
+                statusEl.style.color = 'var(--color-error)';
             }
         } catch (err) {
             statusEl.textContent = "Couldn't reach the server. Please try again shortly.";
-            statusEl.style.color = '#FF6B5B';
+            statusEl.style.color = 'var(--color-error)';
             console.error(err);
         } finally {
             submitBtn.disabled = false;

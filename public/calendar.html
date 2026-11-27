@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Availability | The Ocean Shire</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="site-header">
     <a href="index.html" class="brand">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFC93C"/></svg>
+        <span class="brand-mark" aria-hidden="true"></span>
         The Ocean Shire
     </a>
     <nav>
         <ul class="site-nav">
             <li><a href="index.html">Home</a></li>
-            <li><a href="calendar.html" class="active">Availability</a></li>
+            <li><a href="photos.html">Photos</a></li>
+            <li><a href="calendar.html" class="active" aria-current="page">Availability</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -33,8 +35,8 @@
     <div id="errors"></div>
 
     <div class="legend">
-        <span><span class="swatch" style="background:#E4F5F0;"></span> Available</span>
-        <span><span class="swatch" style="background:#FFE3DF;"></span> Booked</span>
+        <span><span class="swatch available"></span> Available</span>
+        <span><span class="swatch booked"></span> Booked</span>
     </div>
 
     <div class="month-nav">
