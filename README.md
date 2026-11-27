@@ -2,7 +2,7 @@
 
 A website to view current availability and contact information for the Ocean Shire rental.
 
-Hosted on domain oceanshire.com. 
+Hosted on [oceanshireri.com](https://www.oceanshireri.com/)
 
 ## Usage
 
