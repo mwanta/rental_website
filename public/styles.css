@@ -162,14 +162,6 @@ a { color: inherit; }
     height: auto;
 }
 
-.home-hero-banner .button {
-    position: absolute;
-    left: 50%;
-    top: 40%;
-    translate: -50% 0;
-    padding-inline: clamp(12px, 3vw, 32px);
-}
-
 .home-hero-intro {
     position: absolute;
     left: 40%;
@@ -214,10 +206,6 @@ a { color: inherit; }
     margin: 0;
     font-size: clamp(0.75rem, 1.55vw, 1.15rem);
     line-height: 1.3;
-}
-
-@media (max-width: 480px) {
-    .home-hero-banner .button { padding-block: 8px; }
 }
 
 .button {
@@ -308,51 +296,34 @@ a { color: inherit; }
 }
 
 .home-stay {
-    display: grid;
-    gap: 24px;
     max-width: 1320px;
 }
 
-.home-stay .booking-band {
-    display: grid;
-    align-items: center;
+.booking-band {
     width: fit-content;
     max-width: 100%;
-    border: 1px solid var(--color-primary);
+    margin: 24px 0 28px;
+    padding: 24px 18px;
+    border: 1px solid currentColor;
     border-radius: var(--radius);
-    background: transparent;
-    color: var(--color-primary);
     text-align: center;
 }
 
-.home-stay .booking-band .section {
-    padding: 24px 18px;
-}
-
-.home-stay .booking-band h2 {
+.booking-band h2 {
     margin: 0;
-    color: inherit;
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
     line-height: 1.15;
     text-wrap: balance;
 }
 
-.home-stay .booking-band p {
+.booking-band p {
     margin: 8px 0 0;
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 4.5vw, 1.25rem);
 }
 
 @media (min-width: 800px) {
-    .home-stay {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-        align-items: center;
-        padding-inline-start: 4vw;
-    }
-
-    .home-stay .booking-band { margin-top: 48px; }
-
     .home-stay .card-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -518,6 +489,8 @@ a { color: inherit; }
 /* ==========================================================================
    Photos page
    ========================================================================== */
+.photo-gallery { max-width: 950px; }
+
 .photo-gallery h1 {
     margin: 0 0 24px;
     font: 600 clamp(2.5rem, 5vw, 4rem) var(--font-display);
@@ -526,7 +499,7 @@ a { color: inherit; }
 
 .photo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     list-style: none;
     margin: 0;
@@ -566,6 +539,8 @@ a { color: inherit; }
 
 .photo-group-count:not([hidden]) { display: block; }
 
+.home-video { padding-top: 16px; }
+
 .site-video-heading { text-align: center; }
 
 .site-video {
@@ -580,31 +555,24 @@ a { color: inherit; }
 .site-video[role="button"] { cursor: pointer; }
 
 .photo-viewer {
-    width: min(96vw, 72rem);
-    max-height: 94dvh;
-    padding: clamp(8px, 2vw, 24px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-card);
-    color: var(--color-ink);
+    width: fit-content;
+    max-width: 100vw;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ivory);
 }
 
-.photo-viewer::backdrop { background: rgb(20 43 68 / 46%); }
+.photo-viewer::backdrop { background: rgb(20 43 68 / 85%); }
 
 .photo-viewer-close {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 8px;
+    position: absolute;
+    top: 8px;
+    right: 8px;
 }
 
-.photo-viewer-stage {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(6px, 2vw, 20px);
-}
-
-.photo-viewer button {
+.photo-viewer-close button {
     width: 44px;
     height: 44px;
     padding: 0;
@@ -616,13 +584,25 @@ a { color: inherit; }
     cursor: pointer;
 }
 
-.photo-viewer button:hover { background: var(--color-bg); }
+.photo-viewer-close button:hover { background: var(--color-bg); }
 .photo-viewer figure { margin: 0; text-align: center; }
 
+.photo-viewer-next {
+    display: block;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 .photo-viewer img {
-    width: 100%;
-    height: min(68dvh, 52rem);
-    object-fit: contain;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 3rem);
+    margin-inline: auto;
 }
 
 .photo-viewer figcaption { margin-top: 8px; }
