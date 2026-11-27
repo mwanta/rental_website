@@ -13,5 +13,5 @@ npm install
 ```
 
 ```bash
-npm run
+npm start
 ```
