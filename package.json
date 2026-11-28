@@ -2,9 +2,9 @@
   "name": "rental-website",
   "version": "1.0.0",
   "description": "Fetches Vrbo and Airbnb iCal feeds, serves merged booked date ranges as JSON, and emails contact form submissions",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node backend/server.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

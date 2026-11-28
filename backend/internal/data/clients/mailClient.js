@@ -1,8 +1,6 @@
-
-// Sets up a Nodemailer transporter using your own email account.
+// Client for sending email through your own account via Nodemailer.
 
 const nodemailer = require('nodemailer');
-const { EMAIL } = require('./config');
 
 // use SMTP host/port to configure icloud and outlook for NodeMailer.
 const PROVIDER_SMTP_SETTINGS = {
@@ -10,9 +8,7 @@ const PROVIDER_SMTP_SETTINGS = {
     outlook: { host: 'smtp.office365.com', port: 587, secure: false },
 };
 
-function createMailTransporter() {
-    const { provider, user, appPassword, customHost, customPort, customSecure } = EMAIL;
-
+function createTransporter({ provider, user, appPassword, customHost, customPort, customSecure }) {
     if (!user || !appPassword) {
         console.warn('Warning: EMAIL_USER / EMAIL_APP_PASSWORD not set — the contact form will not be able to send email.');
         return null;
@@ -45,4 +41,31 @@ function createMailTransporter() {
     return null;
 }
 
-module.exports = { createMailTransporter };
+/**
+ * Creates a mail client that sends to the configured owner address.
+ *
+ * @param emailConfig - EMAIL from config
+ * @returns {{isConfigured: boolean, sendToOwner: function}}
+ */
+function createMailClient(emailConfig) {
+    const transporter = createTransporter(emailConfig);
+
+    return {
+        isConfigured: Boolean(transporter),
+
+        async sendToOwner({ fromName, replyTo, subject, text }) {
+            if (!transporter) {
+                throw new Error('Email is not configured (EMAIL_USER / EMAIL_APP_PASSWORD missing).');
+            }
+            await transporter.sendMail({
+                from: `"${fromName}" <${emailConfig.user}>`,
+                to: emailConfig.toAddress,
+                replyTo,
+                subject,
+                text,
+            });
+        },
+    };
+}
+
+module.exports = { createMailClient };

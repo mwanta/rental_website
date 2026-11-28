@@ -1,9 +1,15 @@
+// Loads and validates environment variables.
 
-// Loads and validates environment variables
+const path = require('path');
 
-require('dotenv').config();
+const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
+
+require('dotenv').config({ path: path.join(PROJECT_ROOT, '.env') });
 
 const PORT = process.env.PORT || 3000;
+
+// Static frontend served by Express
+const FRONTEND_DIR = path.join(PROJECT_ROOT, 'frontend');
 
 // ICAL URLs
 const FEEDS = [
@@ -25,10 +31,16 @@ if (FEEDS.length === 0) {
 // How often to refresh the cached availability data
 const REFRESH_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
 
+// Contact form rate limit: max submissions per IP per window
+const CONTACT_RATE_LIMIT = {
+    windowMs: 60 * 60 * 1000, // 1 hour
+    max: 5,
+};
+
 /**
  * For the contact form
  *
- * Currently implemented providers: gmail, icloud, outlook
+ * Currently implemented providers: gmail, icloud, outlook, custom
  */
 const EMAIL = {
     provider: (process.env.EMAIL_PROVIDER || 'gmail').toLowerCase(),
@@ -42,7 +54,9 @@ const EMAIL = {
 
 module.exports = {
     PORT,
+    FRONTEND_DIR,
     FEEDS,
     REFRESH_INTERVAL_MS,
+    CONTACT_RATE_LIMIT,
     EMAIL,
 };
